@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>轻颜小紫瓶面诊评估</title>
+<style>
+:root{
+  --purple-deep:#3D246B;
+  --purple:#5B3A8E;
+  --purple-2:#7B5BB5;
+  --purple-soft:#EFEAF7;
+  --pearl:#F6F3FA;
+  --card:#FFFFFF;
+  --line:#E7E0F0;
+  --line-2:#D9CFE9;
+  --text:#2A2140;
+  --muted:#7C748C;
+  --warm:#D95738;
+  --warm-soft:#FBEDE8;
+  --ok-soft:#EFEAF7;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+  background:
+    radial-gradient(1200px 500px at 85% -100px, #EDE6F6 0%, rgba(237,230,246,0) 60%),
+    radial-gradient(900px 420px at -100px 30%, #F1ECF8 0%, rgba(241,236,248,0) 55%),
+    var(--pearl);
+  color:var(--text);
+  line-height:1.6;
+}
+.wrap{max-width:1380px;margin:0 auto;padding:22px 20px 60px}
+
+/* ---------- 头部 ---------- */
+.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;padding:14px 6px 20px;flex-wrap:wrap}
+.hero .brand h1{font-size:30px;font-weight:800;color:var(--purple-deep);letter-spacing:1px;line-height:1.25}
+.hero .brand h1 .light{font-weight:600;color:var(--purple-2)}
+.hero .brand p{margin-top:6px;font-size:14px;color:var(--muted);letter-spacing:.5px}
+.hero .mark{text-align:right}
+.hero .mark .dr{font-size:19px;font-weight:800;color:var(--purple-deep);letter-spacing:.5px}
+.hero .mark .sub{font-size:12.5px;color:var(--muted);margin-top:4px}
+
+/* ---------- 双栏 ---------- */
+.cols{display:grid;grid-template-columns:1.06fr .94fr;gap:20px}
+.cols > .report-col{min-height:100%}
+@media (max-width:1020px){.cols{grid-template-columns:1fr}}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;box-shadow:0 2px 14px rgba(61,36,107,.05)}
+.card + .card{margin-top:16px}
+
+.sec-head{display:flex;align-items:baseline;gap:10px;margin-bottom:6px}
+.sec-no{font-size:22px;font-weight:800;color:var(--purple-2);font-variant-numeric:tabular-nums}
+.sec-title{font-size:17.5px;font-weight:800;color:var(--purple-deep)}
+.sec-tag{margin-left:auto;font-size:11.5px;color:var(--purple);background:var(--purple-soft);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.sec-tip{font-size:12.5px;color:var(--muted);margin-bottom:12px}
+
+/* ---------- 客户信息 ---------- */
+.info-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.info-grid .f{grid-column:span 1}
+.info-grid .f.wide{grid-column:span 2}
+@media (max-width:640px){.info-grid{grid-template-columns:repeat(2,1fr)}}
+.f label{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
+.f input{width:100%;border:1px solid var(--line-2);border-radius:9px;padding:8px 10px;font-size:14px;color:var(--text);background:#FDFCFE;outline:none}
+.f input:focus{border-color:var(--purple-2)}
+
+/* ---------- 诉求 ---------- */
+.claims{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+@media (max-width:640px){.claims{grid-template-columns:1fr}}
+.claim{border:1px solid var(--line-2);border-radius:11px;padding:10px 12px;font-size:13.5px;cursor:pointer;background:#FDFCFE;transition:.15s;user-select:none}
+.claim.on{background:var(--purple-soft);border-color:var(--purple-2);color:var(--purple-deep);font-weight:600}
+
+/* ---------- 评分 ---------- */
+.item{padding:13px 0;border-bottom:1px dashed var(--line)}
+.item:last-child{border-bottom:none}
+.item .q{display:flex;gap:9px;align-items:baseline}
+.item .q .idx{font-size:15px;font-weight:800;color:var(--purple-2);min-width:18px}
+.item .q .t{font-size:14.5px;font-weight:700}
+.item .q .t .gate-tag{font-size:11px;color:var(--warm);background:var(--warm-soft);border-radius:999px;padding:1px 8px;margin-left:6px;font-weight:600;white-space:nowrap}
+.item .d{font-size:12.5px;color:var(--muted);margin:3px 0 9px 27px}
+.scores{display:flex;gap:8px;margin-left:27px;flex-wrap:wrap}
+.sc{flex:1;min-width:64px;border:1px solid var(--line-2);border-radius:9px;padding:6px 4px;text-align:center;cursor:pointer;background:#FDFCFE;transition:.12s;user-select:none}
+.sc b{display:block;font-size:15px;color:var(--purple-deep)}
+.sc span{font-size:11px;color:var(--muted)}
+.sc.on{background:var(--purple);border-color:var(--purple)}
+.sc.on b,.sc.on span{color:#fff}
+.rules-links{margin:10px 0 0;font-size:12.5px}
+.rules-links a{color:var(--purple);cursor:pointer;text-decoration:none;margin-right:14px}
+.rules-links a:hover{text-decoration:underline}
+
+/* ---------- 超声检测 ---------- */
+.us-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media (max-width:640px){.us-grid{grid-template-columns:1fr}}
+.us-f{display:flex;align-items:center;gap:8px;border:1px solid var(--line-2);border-radius:10px;padding:8px 12px;background:#FDFCFE}
+.us-f .n{font-size:13px;font-weight:600;min-width:52px}
+.us-f .b{font-size:11px;color:var(--muted);white-space:nowrap}
+.us-f input{width:70px;border:none;border-bottom:1.5px solid var(--line-2);text-align:center;font-size:14px;outline:none;background:transparent;color:var(--purple-deep);font-weight:700}
+.us-f input:focus{border-color:var(--purple-2)}
+.us-f .u{font-size:11.5px;color:var(--muted)}
+
+/* ---------- 参考表 ---------- */
+table.ref{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px}
+table.ref th{background:var(--purple);color:#fff;padding:7px 9px;text-align:left;font-weight:700;font-size:12px}
+table.ref td{border-top:1px solid var(--line);padding:7px 9px;vertical-align:top;background:#fff;line-height:1.5}
+table.ref tr:nth-child(even) td{background:#FBF9FD}
+table.ref td:first-child{font-weight:700;color:var(--purple-deep);white-space:nowrap}
+.tbl-scroll{overflow-x:auto}
+
+/* ---------- 报告 ---------- */
+.report-sticky{position:sticky;top:16px}
+@media (max-width:1020px){.report-sticky{position:static}}
+.report{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 24px;box-shadow:0 2px 14px rgba(61,36,107,.06)}
+.r-head{display:flex;justify-content:space-between;gap:12px;border-bottom:3px solid var(--purple);padding-bottom:10px;margin-bottom:12px}
+.r-head .r-org{font-size:12.5px;font-weight:700;color:var(--purple-2);margin-bottom:2px;min-height:1em}
+.r-head h3{font-size:20px;font-weight:800;color:var(--purple-deep);line-height:1.3}
+.r-head .r-meta{text-align:right;white-space:nowrap}
+.r-head .r-meta .d{font-size:12px;color:var(--muted)}
+.r-head .r-meta .no{font-size:11px;color:var(--muted);margin-top:3px}
+.meta{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0 4px}
+.meta div{border:1px solid var(--line);border-radius:9px;padding:7px 10px;font-size:12px;background:#FBF9FD}
+.meta b{color:var(--purple-deep)}
+.r-title{font-weight:800;color:var(--purple-deep);font-size:15px;margin:15px 0 8px;padding-left:11px;position:relative}
+.r-title::before{content:"";position:absolute;left:0;top:3px;bottom:3px;width:4px;border-radius:3px;background:var(--purple)}
+.r-box{border:1px solid var(--line);border-radius:11px;padding:10px 13px;font-size:13px;background:#fff}
+table.lv{width:100%;border-collapse:collapse;font-size:12.5px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+table.lv th{background:var(--purple);color:#fff;padding:7px 10px;text-align:left;font-size:12px;font-weight:700}
+table.lv td{border-top:1px solid var(--line);padding:7px 10px;background:#fff;vertical-align:middle}
+table.lv td:nth-child(2){font-weight:800;color:var(--purple-deep);white-space:nowrap}
+table.lv tr.on td{background:#F7F3FC}
+table.lv tr.on td:first-child{border-left:3px solid var(--purple);font-weight:800;color:var(--purple-deep)}
+.idx-row{display:flex;align-items:center;gap:18px;padding:6px 2px}
+.ring{width:118px;height:118px;flex:none}
+.ring .num{font-size:26px;font-weight:800;fill:var(--purple-deep)}
+.ring .den{font-size:10px;fill:var(--muted)}
+.idx-txt .lv-name{font-size:15px;font-weight:800;color:var(--purple-deep)}
+.idx-txt .lv-name em{font-style:normal;color:var(--purple-2)}
+.idx-txt p{font-size:12px;color:var(--muted);margin-top:5px}
+.scheme{border:1.5px solid var(--purple-2);background:linear-gradient(135deg,#F8F5FC,#FDFCFE);border-radius:12px;padding:13px 15px}
+.scheme .s-name{font-size:16.5px;font-weight:800;color:var(--purple-deep)}
+.scheme .s-type{font-size:12px;color:var(--purple-2);margin-top:2px;font-weight:600}
+.scheme .s-body{font-size:13px;margin-top:8px}
+.scheme .s-body p{margin:5px 0}
+.scheme .s-body b{color:var(--purple-deep)}
+.badge{display:inline-block;font-size:11px;border-radius:999px;padding:1px 9px;font-weight:600}
+.badge.ok{background:var(--purple-soft);color:var(--purple)}
+.badge.warn{background:var(--warm-soft);color:var(--warm)}
+.foot-note{font-size:11px;color:var(--muted);margin-top:14px;line-height:1.6}
+.sign{display:flex;gap:30px;margin-top:16px;padding-top:12px;border-top:1px dashed var(--line)}
+.sign div{flex:1;font-size:13px;color:var(--muted);border-bottom:1px solid var(--line-2);padding-bottom:18px}
+.hint-chip{font-size:12px;color:var(--warm);background:var(--warm-soft);border-radius:8px;padding:5px 10px;margin-top:8px;display:none}
+.hint-chip.show{display:inline-block}
+
+/* ---------- 按钮区 ---------- */
+.btns{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.btn{border:none;border-radius:11px;padding:11px 18px;font-size:14.5px;font-weight:700;cursor:pointer;transition:.15s;font-family:inherit}
+.btn.pri{background:var(--purple);color:#fff}
+.btn.pri:hover{background:var(--purple-deep)}
+.btn.pri .sub{display:block;font-size:10.5px;font-weight:400;opacity:.85}
+.btn.ghost{background:#fff;color:var(--purple);border:1.5px solid var(--purple-2)}
+.btn.plain{background:transparent;color:var(--muted);text-decoration:underline;padding-left:6px;padding-right:6px}
+
+/* ---------- 弹窗 ---------- */
+dialog{border:none;border-radius:16px;padding:0;max-width:560px;width:92vw;box-shadow:0 18px 60px rgba(42,33,64,.28)}
+dialog::backdrop{background:rgba(42,33,64,.45)}
+.dlg-head{background:var(--purple);color:#fff;padding:13px 18px;font-weight:800;font-size:15.5px;display:flex;justify-content:space-between;align-items:center}
+.dlg-head .x{cursor:pointer;font-size:20px;line-height:1;font-weight:400;opacity:.85}
+.dlg-body{padding:16px 18px;font-size:13px;max-height:70vh;overflow:auto}
+.dlg-body h4{font-size:13.5px;color:var(--purple-deep);margin:12px 0 6px}
+.dlg-body h4:first-child{margin-top:0}
+.dlg-body .fx{background:var(--purple-soft);border-radius:8px;padding:7px 11px;margin:5px 0;font-size:12.5px}
+.dlg-body table{width:100%;border-collapse:collapse;font-size:12.5px;margin:6px 0}
+.dlg-body table th{background:var(--purple);color:#fff;padding:6px 9px;text-align:left;font-size:12px}
+.dlg-body table td{border:1px solid var(--line);padding:6px 9px}
+
+/* ---------- 参数面板 ---------- */
+details.tune{margin-top:16px;border:1px dashed var(--line-2);border-radius:12px;padding:10px 14px;background:rgba(255,255,255,.6)}
+details.tune summary{font-size:12.5px;color:var(--muted);cursor:pointer;user-select:none}
+.tune-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
+@media (max-width:640px){.tune-grid{grid-template-columns:repeat(2,1fr)}}
+.tune-grid label{font-size:11px;color:var(--muted);display:block}
+.tune-grid input{width:100%;border:1px solid var(--line-2);border-radius:7px;padding:5px 7px;font-size:13px;text-align:center}
+
+/* ---------- 小屏适配 ---------- */
+@media (max-width:640px){
+  .wrap{padding:16px 12px 48px}
+  .hero .mark{text-align:left}
+  .sec-tag{white-space:normal;line-height:1.4}
+  .meta{grid-template-columns:repeat(2,1fr)}
+  .r-head{flex-wrap:wrap}
+  .r-head .r-meta{text-align:left}
+  .card{padding:16px 15px}
+  .report{padding:18px 16px}
+}
+
+/* ---------- 打印 ---------- */
+.print-doctor-only{display:none}
+@media print{
+  body{background:#fff}
+  .wrap{padding:0;max-width:none}
+  .hero,.btns,.rules-links,details.tune,.hint-chip{display:none!important}
+  .card{box-shadow:none;border-color:#ddd;break-inside:avoid}
+  .report{box-shadow:none}
+  body.print-client .input-col{display:none!important}
+  body.print-client .cols{grid-template-columns:1fr}
+  body.print-client .rx-detail{display:none!important}
+  body.print-doctor .cols{grid-template-columns:1fr}
+  body.print-doctor .print-doctor-only{display:block}
+  .report-sticky{position:static}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <div class="brand">
+      <h1>轻颜小紫瓶 <span class="light">｜双向减容面诊评估表</span></h1>
+      <p>四区容量负担观察 · 先减后加个性化方案</p>
+    </div>
+    <div class="mark">
+      <div class="dr">Dr.An 安益生<sup>®</sup></div>
+      <div class="sub">减法抗衰 · 双向减容：结构性减容 ＋ 视觉减容</div>
+    </div>
+  </div>
+
+  <div class="cols">
+    <!-- ================= 左：评估表 ================= -->
+    <div class="input-col">
+
+      <div class="card">
+        <div class="sec-head"><span class="sec-no">01</span><span class="sec-title">客户信息</span><span class="sec-tag">均为选填</span></div>
+        <div class="sec-tip">用于区分客户生成报告，可按实际面诊场景选填。</div>
+        <div class="info-grid">
+          <div class="f wide"><label>机构名称</label><input id="f_org" placeholder="选填，例：XX 医疗美容机构" maxlength="50"></div>
+          <div class="f"><label>客户姓名</label><input id="f_name" placeholder="选填"></div>
+          <div class="f"><label>年龄</label><input id="f_age" type="tel" placeholder="选填" maxlength="3"></div>
+          <div class="f"><label>评估日期</label><input id="f_date" type="date"></div>
+          <div class="f"><label>医生/咨询</label><input id="f_doc" placeholder="选填"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-head"><span class="sec-no">02</span><span class="sec-title">客户诉求</span><span class="sec-tag">面诊共识 · 必填 · 可多选</span></div>
+        <div class="sec-tip">选择客户最在意的改善方向，支持多选。</div>
+        <div class="claims" id="claims"></div>
+      </div>
+
+      <div class="card">
+        <div class="sec-head"><span class="sec-no">03</span><span class="sec-title">医生/咨询 7 项评分</span><span class="sec-tag">均为必填</span></div>
+        <div class="sec-tip">评分标准：0＝不明显，1＝轻度，2＝明显，3＝较明显/建议重点观察。</div>
+        <div id="items"></div>
+        <div class="rules-links">
+          <a onclick="dlgRef.showModal()">四区解剖参考 ›</a>
+          <a onclick="dlgCalc.showModal()">评分计算规则 ›</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-head"><span class="sec-no">04</span><span class="sec-title">可视化轻盈检测</span><span class="sec-tag">选填 · 超声实测</span></div>
+        <div class="sec-tip">有超声设备时填写组织厚度实测值，报告自动对照基线；不填不影响评估。</div>
+        <div class="us-grid" id="usGrid"></div>
+        <div class="us-grid" style="margin-top:10px">
+          <div class="us-f"><span class="n">AI 衰老度</span><span class="b">基线 ≤20</span><input id="us_ai" type="number" step="1" min="0" max="100" placeholder="—"><span class="u">%</span></div>
+        </div>
+      </div>
+
+      <div class="btns">
+        <button class="btn pri" onclick="printDoctor()">打印医生报告<span class="sub">评估表 ＋ 客户报告</span></button>
+        <button class="btn ghost" onclick="printClient()">打印客户报告</button>
+        <button class="btn plain" onclick="resetAll()">清空重填</button>
+      </div>
+
+      <details class="tune">
+        <summary>内部参数（评审用 · 上线前收起或移除）</summary>
+        <div class="tune-grid">
+          <div><label>权重·诉求契合</label><input id="w_fit" type="number" step="0.05" value="0.10"></div>
+          <div><label>权重·苹果肌线</label><input id="w_cheek" type="number" step="0.05" value="0.25"></div>
+          <div><label>权重·口周线</label><input id="w_mouth" type="number" step="0.05" value="0.15"></div>
+          <div><label>权重·轮廓线</label><input id="w_jaw" type="number" step="0.05" value="0.50"></div>
+          <div><label>激活线·轮廓(⑤+⑥≥)</label><input id="a_jaw" type="number" step="1" value="1"></div>
+          <div><label>激活线·苹果肌(②+③≥)</label><input id="a_cheek" type="number" step="1" value="2"></div>
+          <div><label>激活线·口周(④≥)</label><input id="a_mouth" type="number" step="1" value="1"></div>
+          <div><label>联合开关·⑦≥</label><input id="a_struct" type="number" step="1" value="2"></div>
+        </div>
+      </details>
+    </div>
+
+    <!-- ================= 右：实时报告 ================= -->
+    <div class="report-col">
+      <div class="report-sticky">
+        <div class="report" id="reportCard">
+          <div class="r-head">
+            <div>
+              <div class="r-org" id="r_org"></div>
+              <h3>轻颜小紫瓶 · 双向减容面诊报告</h3>
+            </div>
+            <div class="r-meta">
+              <div class="d" id="r_date"></div>
+              <div class="no" id="r_no"></div>
+            </div>
+          </div>
+
+          <div class="meta">
+            <div>姓名：<b id="r_name">—</b></div>
+            <div>年龄：<b id="r_age">—</b></div>
+            <div>机构：<b id="r_org2">—</b></div>
+            <div>医生/咨询：<b id="r_doc">—</b></div>
+          </div>
+
+          <div class="r-title">客户诉求（面诊共识）</div>
+          <div class="r-box" id="r_claims">暂未勾选，建议以医生面诊观察为准。</div>
+          <span class="hint-chip" id="r_hint">7 项评分尚未填完，以下结果为当前进度预览</span>
+
+          <div class="r-title">四区容量负担观察结果</div>
+          <div class="tbl-scroll"><table class="lv">
+            <thead><tr><th>轻颜区</th><th>观察等级</th><th>本次建议</th></tr></thead>
+            <tbody id="r_lines"></tbody>
+          </table></div>
+
+          <div class="r-title">容量负担观察结果</div>
+          <div class="idx-row">
+            <svg class="ring" viewBox="0 0 120 120">
+              <defs>
+                <linearGradient id="rg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#7B5BB5"/><stop offset="1" stop-color="#3D246B"/>
+                </linearGradient>
+              </defs>
+              <circle cx="60" cy="60" r="46" fill="none" stroke="#EFEAF7" stroke-width="11"/>
+              <circle id="ringArc" cx="60" cy="60" r="46" fill="none" stroke="url(#rg)" stroke-width="11"
+                stroke-linecap="round" transform="rotate(-90 60 60)" stroke-dasharray="289" stroke-dashoffset="289"/>
+              <text class="num" x="60" y="64" text-anchor="middle" id="r_idx">0.0</text>
+              <text class="den" x="60" y="80" text-anchor="middle">/ 10 容量负担指数</text>
+            </svg>
+            <div class="idx-txt">
+              <div class="lv-name">观察结果：<em id="r_idxlv">轻度观察</em></div>
+              <p>本指数用于观察面部浅层容量负担（异化胶原堆积）的整体程度。分数越高，说明容量负担越重，越建议通过轻颜小紫瓶进行减法管理；具体方案以医生面诊判断为准。</p>
+            </div>
+          </div>
+
+          <div id="r_usWrap" style="display:none">
+            <div class="r-title">可视化轻盈检测对照</div>
+            <div class="tbl-scroll"><table class="lv">
+              <thead><tr><th>部位</th><th>实测</th><th>基线参考</th><th>判定</th></tr></thead>
+              <tbody id="r_us"></tbody>
+            </table></div>
+            <div class="foot-note" style="margin-top:6px">可视化数据为客观参考层，不计入指数，供医生综合判断减容空间。</div>
+          </div>
+
+          <div class="r-title">面诊建议方案</div>
+          <div class="scheme">
+            <div class="s-name" id="r_scheme">轻颜小紫瓶 · 轻量观察型建议</div>
+            <div class="s-type" id="r_stype">本次面诊观察说明</div>
+            <div class="s-body" id="r_body"></div>
+          </div>
+
+          <div class="r-title">结构边界与联合建议</div>
+          <div class="r-box" id="r_struct"></div>
+
+          <div class="r-title">复诊观察重点</div>
+          <div class="r-box" id="r_follow"></div>
+
+          <div class="print-doctor-only">
+            <div class="r-title">评分回显（医生留档）</div>
+            <div class="tbl-scroll"><table class="lv">
+              <thead><tr><th>#</th><th>评估项</th><th>评分</th></tr></thead>
+              <tbody id="r_echo"></tbody>
+            </table></div>
+          </div>
+
+          <div class="foot-note">说明：具体管理方案将由医生结合四区容量负担、可视化检测与骨性支撑边界综合判断确定。本报告用于面诊沟通与留档，不替代医生临床判断；方案配置与定价以机构面诊评估为准。</div>
+          <div class="sign"><div>医生/咨询：</div><div>顾客：</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 四区解剖参考 -->
+<dialog id="dlgRef">
+  <div class="dlg-head">医生/咨询参考：四区解剖与观察重点 <span class="x" onclick="dlgRef.close()">×</span></div>
+  <div class="dlg-body">
+    <table>
+      <thead><tr><th>轻颜区</th><th>核心组织结构</th><th>医生观察重点</th></tr></thead>
+      <tbody>
+        <tr><td><b>苹果肌轻盈区</b></td><td>苹果肌浅层脂肪垫、鼻外侧皮下纤维间隔网（FSN）</td><td>苹果肌臃肿、表情鼓包、法令纹外侧堆积、面中厚重</td></tr>
+        <tr><td><b>口周轻龄区</b></td><td>口角浅层脂肪团块、FSN</td><td>口角囊袋、嘴角下坠、木偶纹外侧、口周厚重显老</td></tr>
+        <tr><td><b>轮廓轻塑区</b></td><td>下颌缘浅层脂肪垫、FSN、颈阔肌（动态）</td><td>下颌线模糊、双下巴、颈颌交界不清、下半脸沉重</td></tr>
+        <tr><td><b>骨性支撑边界</b></td><td>颧、颏、下颌角深层骨性支撑</td><td>骨性支撑不足、馒化倾向、立体度缺失（全面部轻焕针联合判断）</td></tr>
+      </tbody>
+    </table>
+    <div class="fx" style="margin-top:10px">双向减容：第一向·结构性减容——清除浅层脂肪垫内陈旧、受损、紊乱的异化胶原；第二向·视觉减容——多肽片段促进新胶原新生，紧致收缩，视觉再小一圈。</div>
+  </div>
+</dialog>
+
+<!-- 评分计算规则 -->
+<dialog id="dlgCalc">
+  <div class="dlg-head">评分与计算规则（医生/咨询参考） <span class="x" onclick="dlgCalc.close()">×</span></div>
+  <div class="dlg-body">
+    <h4>① 单项评分与 10 分制换算</h4>
+    <p>每项按 0–3 评分：0 不明显 · 1 轻度 · 2 明显 · 3 较明显/建议重点观察。</p>
+    <div class="fx">单项 10 分制 ＝ 原始分 ÷ 3 × 10</div>
+    <h4>② 三区综合分（10 分制）</h4>
+    <div class="fx">苹果肌轻盈线 ＝（苹果肌容量负担 ＋ 鼻外侧堆积）÷ 6 × 10</div>
+    <div class="fx">口周轻龄线 ＝ 口周·口角囊袋 ÷ 3 × 10</div>
+    <div class="fx">轮廓轻塑线 ＝（下颌缘轮廓 ＋ 下半脸沉重）÷ 6 × 10</div>
+    <h4>③ 容量负担指数</h4>
+    <div class="fx">指数 ＝ 诉求契合 ×（权重系数）＋ 苹果肌线 ×（权重系数）＋ 口周线 ×（权重系数）＋ 轮廓线 ×（权重系数）</div>
+    <h4>④ 观察等级划分</h4>
+    <table>
+      <thead><tr><th>分值（10 分制）</th><th>三区等级</th><th>指数等级</th></tr></thead>
+      <tbody>
+        <tr><td>0</td><td>不明显</td><td>轻度观察</td></tr>
+        <tr><td>0 ＜ 分 ≤ 3.4</td><td>轻度表现</td><td>轻度表现</td></tr>
+        <tr><td>3.4 ＜ 分 ≤ 5</td><td>轻中度表现</td><td>轻中度表现</td></tr>
+        <tr><td>5 ＜ 分</td><td>中度表现</td><td>中度 / ≥7 负担较重</td></tr>
+        <tr><td>＝ 10</td><td>明显表现</td><td>—</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:8px;color:var(--muted)">⑤ 骨性支撑边界不计入指数，达到判断线时单独触发「全面部轻焕针 · 先减后加联合方案」提示。本规则仅供参考，最终方案以临床面诊综合判断为准。</p>
+  </div>
+</dialog>
+
+<script>
+/* ============ 可调参数（与"内部参数"面板联动） ============ */
+const CFG = {
+  wFit:.10, wCheek:.25, wMouth:.15, wJaw:.50,
+  actJaw:1, actCheek:2, actMouth:1, gateStruct:2
+};
+
+/* ============ 数据定义 ============ */
+const CLAIMS = [
+  "想要脸小一圈，苹果肌 / 面中有厚重感",
+  "口角有小囊袋，嘴角显下坠，口周显老",
+  "下颌线不清晰，双下巴 / 下半脸沉重",
+  "做过填充，脸越来越大越来越重，怕「馒化」",
+  "整体想更轻盈立体，但希望自然不夸张"
+];
+const ITEMS = [
+  {k:"fit",   t:"减法诉求契合度（医生判断）", d:"诉求是否与「轻盈、轻薄、自然立体」的减法抗衰方向一致"},
+  {k:"cheek", t:"苹果肌容量负担",           d:"苹果肌是否臃肿、饱胀，微笑时是否表情鼓包"},
+  {k:"nose",  t:"鼻外侧 / 法令纹外侧堆积",   d:"鼻外侧、法令纹外侧是否堆积厚重，面中是否显肿"},
+  {k:"mouth", t:"口周 · 口角囊袋",          d:"口角囊袋是否明显，嘴角是否下坠，口周是否厚重显老"},
+  {k:"jaw",   t:"下颌缘轮廓",               d:"下颌线是否模糊，颈颌交界是否不清"},
+  {k:"heavy", t:"双下巴 / 下半脸沉重",       d:"双下巴是否明显，下半脸是否下坠、显沉重"},
+  {k:"struct",t:"骨性支撑边界", gate:true,   d:"是否骨性支撑不足、馒化倾向明显、立体度缺失（触发全面部轻焕针联合判断，不计入指数）"}
+];
+const SC_LABEL = ["不明显","轻度","明显","较明显"];
+const US_PARTS = [
+  {k:"cheek", n:"苹果肌", base:10},
+  {k:"nose",  n:"鼻外侧", base:10},
+  {k:"mouth", n:"口周",   base:9},
+  {k:"jaw",   n:"下颌",   base:6.5}
+];
+const SKU = {
+  jaw:  {name:"轮廓轻塑针", zone:"轮廓轻塑区", part:"下颌缘 · 颈颌交界",
+         rx:"1 支安益生（下颌缘锐针铺注）＋ 100U 肉毒素（下颌缘提升＋颈阔肌微滴）",
+         gain:"帮助下颌线更清晰、下半脸更轻盈"},
+  cheek:{name:"苹果肌轻盈针", zone:"苹果肌轻盈区", part:"苹果肌 · 鼻外侧",
+         rx:"1 支安益生（苹果肌＋鼻外侧）＋ 平滑线 40–50 根（单侧 20–25），先针后线",
+         gain:"面中更轻盈平整、表情更自然"},
+  mouth:{name:"口周轻龄针", zone:"口周轻龄区", part:"口周 · 口角囊袋",
+         rx:"半支安益生 × 3 次疗程（纯减法，不加肉毒不加线）",
+         gain:"口角囊袋一次比一次软化，嘴角更清爽"}
+};
+
+/* ============ 状态 ============ */
+const state = { claims:[], scores:{fit:null,cheek:null,nose:null,mouth:null,jaw:null,heavy:null,struct:null} };
+
+/* ============ 渲染表单 ============ */
+const $ = id => document.getElementById(id);
+CLAIMS.forEach((c,i)=>{
+  const d=document.createElement('div');d.className='claim';d.textContent=c;
+  d.onclick=()=>{d.classList.toggle('on');
+    state.claims = [...document.querySelectorAll('.claim.on')].map(e=>e.textContent);calc();};
+  $('claims').appendChild(d);
+});
+ITEMS.forEach((it,i)=>{
+  const w=document.createElement('div');w.className='item';
+  w.innerHTML='<div class="q"><span class="idx">'+(i+1)+'</span><span class="t">'+it.t+
+    (it.gate?'<span class="gate-tag">联合方案开关</span>':'')+'</span></div><div class="d">'+it.d+'</div>';
+  const row=document.createElement('div');row.className='scores';
+  for(let v=0;v<=3;v++){
+    const b=document.createElement('div');b.className='sc';b.dataset.k=it.k;b.dataset.v=v;
+    b.innerHTML='<b>'+v+'</b><span>'+SC_LABEL[v]+'</span>';
+    b.onclick=()=>{state.scores[it.k]=v;
+      row.querySelectorAll('.sc').forEach(e=>e.classList.toggle('on',+e.dataset.v===v));calc();};
+    row.appendChild(b);
+  }
+  w.appendChild(row);$('items').appendChild(w);
+});
+US_PARTS.forEach(p=>{
+  const d=document.createElement('div');d.className='us-f';
+  d.innerHTML='<span class="n">'+p.n+'</span><span class="b">基线 ≤'+p.base+'</span>'+
+    '<input id="us_'+p.k+'" type="number" step="0.1" min="0" placeholder="—"><span class="u">mm</span>';
+  $('usGrid').appendChild(d);
+});
+document.querySelectorAll('#usGrid input, #us_ai').forEach(e=>e.addEventListener('input',calc));
+['w_fit','w_cheek','w_mouth','w_jaw','a_jaw','a_cheek','a_mouth','a_struct'].forEach(id=>{
+  $(id).addEventListener('input',()=>{
+    CFG.wFit=+$('w_fit').value||0; CFG.wCheek=+$('w_cheek').value||0;
+    CFG.wMouth=+$('w_mouth').value||0; CFG.wJaw=+$('w_jaw').value||0;
+    CFG.actJaw=+$('a_jaw').value||0; CFG.actCheek=+$('a_cheek').value||0;
+    CFG.actMouth=+$('a_mouth').value||0; CFG.gateStruct=+$('a_struct').value||0; calc();});
+});
+['f_org','f_name','f_age','f_doc'].forEach(id=>$(id).addEventListener('input',calc));
+$('f_date').value = new Date().toISOString().slice(0,10);
+$('f_date').addEventListener('input',calc);
+/* 机构/医生名记忆 */
+try{ $('f_org').value = localStorage.getItem('qy_org')||''; $('f_doc').value = localStorage.getItem('qy_doc')||''; }catch(e){}
+$('f_org').addEventListener('change',()=>{try{localStorage.setItem('qy_org',$('f_org').value.trim())}catch(e){}});
+$('f_doc').addEventListener('change',()=>{try{localStorage.setItem('qy_doc',$('f_doc').value.trim())}catch(e){}});
+
+/* ============ 报告编号（本地流水；接后端后改服务端下发） ============ */
+function reportNo(){
+  const d=new Date(), ymd=d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0');
+  let n=1; try{ n=(+localStorage.getItem('qy_seq_'+ymd)||0)+1; localStorage.setItem('qy_seq_'+ymd,n);}catch(e){}
+  return 'QY-'+ymd+'-'+String(n).padStart(3,'0');
+}
+let NO = reportNo();
+
+/* ============ 计算引擎 ============ */
+const ten = (v,m=3)=>v/m*10;
+const lvLine = x => x===0?'不明显':x<=3.4?'轻度表现':x<=5?'轻中度表现':x<10?'中度表现':'明显表现';
+const lvIdx  = x => x===0?'轻度观察':x<=3.4?'轻度表现':x<=5?'轻中度表现':x<7?'中度表现':'负担较重（明显）';
+
+function calc(){
+  const s = k => state.scores[k]??0;
+  const done = ITEMS.every(it=>state.scores[it.k]!==null);
+  $('r_hint').classList.toggle('show', !done && ITEMS.some(it=>state.scores[it.k]!==null));
+
+  /* 三线 */
+  const cheekRaw=s('cheek')+s('nose'), mouthRaw=s('mouth'), jawRaw=s('jaw')+s('heavy');
+  const lc=cheekRaw/6*10, lm=ten(mouthRaw), lj=jawRaw/6*10;
+  const idx = Math.max(0,Math.min(10, ten(s('fit'))*CFG.wFit + lc*CFG.wCheek + lm*CFG.wMouth + lj*CFG.wJaw));
+  const A = {jaw:jawRaw>=CFG.actJaw, cheek:cheekRaw>=CFG.actCheek, mouth:mouthRaw>=CFG.actMouth};
+  const gate = s('struct')>=CFG.gateStruct;
+  const n = (A.jaw?1:0)+(A.cheek?1:0)+(A.mouth?1:0);
+  const primary = A.jaw?'jaw':A.cheek?'cheek':A.mouth?'mouth':null;
+
+  /* 头部信息 */
+  $('r_org').textContent = $('f_org').value.trim();
+  $('r_org2').textContent = $('f_org').value.trim()||'—';
+  $('r_name').textContent = $('f_name').value.trim()||'—';
+  $('r_age').textContent = $('f_age').value.trim()||'—';
+  $('r_doc').textContent = $('f_doc').value.trim()||'—';
+  $('r_date').textContent = $('f_date').value||'';
+  $('r_no').textContent = '编号：'+NO;
+  $('r_claims').textContent = state.claims.length? state.claims.join('；') : '暂未勾选，建议以医生面诊观察为准。';
+
+  /* 三线表格 */
+  const adv = {
+    jaw: !A.jaw?'暂不作为本次重点，建议观察':
+      jawRaw<=2?'建议作为本次轻颜管理起点':jawRaw>=5?'负担较明显，建议作为本次重点管理':'建议作为本次管理重点',
+    cheek: !A.cheek?'暂不作为本次重点，建议观察':
+      primary==='cheek'?'建议围绕苹果肌区进行单区管理':'建议作为联动优化区',
+    mouth: !A.mouth?'暂不作为本次重点，建议观察':
+      primary==='mouth'?'入门首选：小投入、看得见的改变':'建议作为联动优化区（可作入门体验）'
+  };
+  $('r_lines').innerHTML =
+    [['jaw',lj],['cheek',lc],['mouth',lm]].map(([k,v])=>
+      '<tr class="'+(A[k]?'on':'')+'"><td>'+SKU[k].zone+'</td><td>'+lvLine(v)+'</td><td>'+adv[k]+'</td></tr>').join('');
+
+  /* 指数环 */
+  $('r_idx').textContent = idx.toFixed(1);
+  $('r_idxlv').textContent = lvIdx(idx);
+  $('ringArc').setAttribute('stroke-dashoffset', 289*(1-idx/10));
+
+  /* 超声对照 */
+  let usRows='';
+  US_PARTS.forEach(p=>{
+    const v=parseFloat($('us_'+p.k).value);
+    if(!isNaN(v)){
+      const over=v>p.base;
+      usRows+='<tr><td>'+p.n+'</td><td><b>'+v+' mm</b></td><td>≤'+p.base+' mm</td><td>'+
+        (over?'<span class="badge warn">超出 +'+(v-p.base).toFixed(1)+' mm · 提示减容空间</span>'
+             :'<span class="badge ok">基线内</span>')+'</td></tr>';
+    }
+  });
+  const ai=parseFloat($('us_ai').value);
+  if(!isNaN(ai)){
+    usRows+='<tr><td>AI 衰老度</td><td><b>'+ai+'%</b></td><td>≤20%</td><td>'+
+      (ai>20?'<span class="badge warn">超出基线 · 建议结合减法管理</span>':'<span class="badge ok">基线内</span>')+'</td></tr>';
+  }
+  $('r_usWrap').style.display = usRows?'':'none';
+  $('r_us').innerHTML = usRows;
+
+  /* 方案 */
+  let scheme,stype,body=[];
+  const low = {jaw:jawRaw<=2, cheek:cheekRaw<=2, mouth:mouthRaw<=1};
+  if(gate){
+    scheme='全面部轻焕针 · 先减后加联合方案';
+    stype='顶配方案 · 全脸四区减容 ＋ 骨性支撑';
+    body.push('<p>• <b>结构边界提示：</b>观察到骨性支撑不足 / 馒化倾向 / 立体度缺失，建议按「先减后加」升级为全面部轻焕针：<span class="rx-detail">全脸安益生四区减容 ＋ 骨性支撑点（颧、颏、下颌角，按需）综合打造，同场完成。</span>不减先加会堆在负担上；先减后加，骨相才透显。</p>');
+  } else if(n===0){
+    scheme='轻颜小紫瓶 · 轻量观察型建议';
+    stype='本次面诊观察说明';
+  } else if(n===1){
+    const k=primary, light=low[k];
+    scheme=(light?'单区轻减方案':'单区疗程方案')+' · '+SKU[k].name;
+    stype=SKU[k].part+' · '+(light?'轻量管理':'集中管理');
+  } else if(n===2){
+    scheme='双区联动方案 · 主推'+SKU[primary].name;
+    stype='主线＋联动优化，同场协同';
+  } else {
+    scheme='三区综合轻颜方案';
+    stype='四区容量负担整体管理';
+  }
+  if(!gate){
+    if(A.jaw) body.push('<p>• <b>'+(primary==='jaw'?'本次重点区':'管理区')+'：轮廓轻塑区。</b>下颌缘与颈颌交界的浅层容量负担直接影响下颌线清晰度，建议轮廓轻塑针<span class="rx-detail">（'+SKU.jaw.rx+'）</span>，'+SKU.jaw.gain+'。</p>');
+    if(A.cheek) body.push('<p>• <b>'+(primary==='cheek'?'本次重点区':'联动优化区')+'：苹果肌轻盈区。</b>面中浅层负担（苹果肌臃肿、表情鼓包、法令纹外侧堆积），建议苹果肌轻盈针<span class="rx-detail">（'+SKU.cheek.rx+'）</span>，'+SKU.cheek.gain+'。</p>');
+    if(A.mouth) body.push('<p>• <b>'+(primary==='mouth'?'本次入门首选':'入门体验区')+'：口周轻龄区。</b>口角囊袋与嘴角下坠，建议口周轻龄针<span class="rx-detail">（'+SKU.mouth.rx+'）</span>，小投入、看得见的改变，一次比一次轻。</p>');
+    if(!body.length) body.push('<p>• 本次四区容量负担表现较轻，建议以轻量观察和医生面诊判断为主。</p>');
+  } else {
+    if(A.jaw||A.cheek||A.mouth){
+      const zs=[A.jaw?'轮廓轻塑区':null,A.cheek?'苹果肌轻盈区':null,A.mouth?'口周轻龄区':null].filter(Boolean).join('、');
+      body.push('<p>• 本次观察中 <b>'+zs+'</b> 负担相对突出，联合方案内优先铺注。</p>');
+    }
+  }
+  $('r_scheme').textContent = scheme;
+  $('r_stype').textContent = stype;
+  $('r_body').innerHTML = body.join('');
+
+  /* 结构边界说明 */
+  $('r_struct').textContent = gate
+    ? '骨性支撑边界达到判断线：建议在减容基础上联合骨性支撑材料（颧、颏、下颌角，按需），采用「先减后加」路径——减容清负担，骨性做高光，立体度才出得来。具体联合配置以医生面诊判断为准。'
+    : '目前骨性支撑边界不突出，可优先围绕轻颜小紫瓶四区减容管理；是否联合骨性材料，以医生面诊判断为准。';
+
+  /* 复诊 */
+  const F=[];
+  if(A.jaw)F.push('下颌线清晰度与下半脸轻盈感');
+  if(A.cheek)F.push('苹果肌轻盈度与表情自然度');
+  if(A.mouth)F.push('口角囊袋软化程度与嘴角状态');
+  F.push('整体轻盈感与皮肤紧致度');
+  $('r_follow').textContent='建议复诊时重点观察：'+F.join('、')+'。疗程节奏与复诊间隔按医生方案执行。';
+
+  /* 评分回显（医生打印版） */
+  $('r_echo').innerHTML = ITEMS.map((it,i)=>{
+    const v=state.scores[it.k];
+    return '<tr><td>'+(i+1)+'</td><td>'+it.t+'</td><td>'+(v===null?'—':v+'（'+SC_LABEL[v]+'）')+'</td></tr>';
+  }).join('');
+}
+
+/* ============ 打印 & 重置 ============ */
+function printClient(){document.body.classList.add('print-client');window.print();}
+function printDoctor(){document.body.classList.add('print-doctor');window.print();}
+window.addEventListener('afterprint',()=>document.body.classList.remove('print-client','print-doctor'));
+function resetAll(){
+  state.claims=[];Object.keys(state.scores).forEach(k=>state.scores[k]=null);
+  document.querySelectorAll('.claim.on,.sc.on').forEach(e=>e.classList.remove('on'));
+  ['f_name','f_age','us_ai'].forEach(id=>$(id).value='');
+  US_PARTS.forEach(p=>$('us_'+p.k).value='');
+  $('f_date').value=new Date().toISOString().slice(0,10);
+  NO=reportNo();calc();
+}
+calc();
+</script>
+</body>
+</html>
