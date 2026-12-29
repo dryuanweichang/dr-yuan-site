@@ -599,6 +599,22 @@
     }
 
     function restart() { show("s-landing"); }
+    /* ============ 医美版（?v=yimei）：2026-12-29 广州站，只换科室题和两处文案 ============ */
+    if (new URLSearchParams(location.search).get("v") === "yimei") {
+      QUESTIONS[0].text = "你在哪个科室？";
+      QUESTIONS[0].options = [
+        { v: "A", text: "皮肤科 / 皮肤美容" },
+        { v: "B", text: "整形外科 / 医疗美容科" },
+        { v: "C", text: "妇科 / 产后康复" },
+        { v: "D", text: "其他科室" }
+      ];
+      DEPT_NOTE.A = "皮肤科的问题大家天天搜：痘、斑、敏感、护肤，从门诊高频问题讲起最快，小红书值得多加一条腿。";
+      DEPT_NOTE.B = "整形外科先选一个细分方向讲到底，讲判断、讲适不适合做，门诊和查房都是现成的场景。";
+      DEPT_NOTE.C = "妇科的问题很多人不好意思当面问，图文和口播都适合，小红书、视频号可以先做一个。";
+      DEPT_NOTE.D = "先从门诊里被问得最多的三个问题讲起，再看哪个平台反馈好。";
+      document.querySelector("#s-landing .sub").textContent = "《让专业，被正确看见》现场自测 · 讲师 李之奇";
+      document.querySelector("#s-result .homework").innerHTML = "记住两样：你的<strong>档位</strong>和<strong>推荐平台</strong>。";
+    }
   </script>
 </body>
 </html>
